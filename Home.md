@@ -4,7 +4,7 @@ Welcome to the networkBook wiki!
 > 优点：此次封装对数据进行了缓存、同时简单了在具体类中调时，只需要创建和初始化请求数据模型类，通过类方法调用数据请求，大大简化业务类的代码量；
 > 缺点：多了请求数据模型这无形中就多出了2个类文件，这就导致如果请求接口为N，那么就多出2N个类文件，然而这个类的请求数据模型无非是想实现传入数据参数，那么我们直接传入Param就可以完全代替这个请求数据模型；protocol协议我们可以单独抽出来独立的类，没必要写在类中；
 * CTNetwork分为三部分：数据模型网络请求的基类（ApiObject）、网络请求CTApiRequest、数据返回（CTApiResult为所有数据模型的基类）。
-##CTApiObject为所有数据模型网络请求的基类
+## CTApiObject为所有数据模型网络请求的基类
 * 请求数据模型（ApiObject为所有数据模型网络请求的基类），子类需要遵守CTApiObjectDelegate协议设定对应的网络请求参数；
 * CTApiObject很多属性来服务于网络请求，例如：超时时间（timeout）、是否缓存数据（cache）、是否刷新请求（refresh即取消之前的请求、是否持久化存储本次请求数据（isSave）、网络请求的参数列表（args这是一个字典类型、file_args：这是一个数组类型）、delegate（代理属性）；
 * 初始化方法：delegate对象、modelClass CTApiResult的子类（且此子类需要遵守CTApiResultDelegate协议）最后return apiObject实例；
